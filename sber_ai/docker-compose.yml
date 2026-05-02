@@ -1,0 +1,26 @@
+services:
+  sber-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sber-ai:latest
+    container_name: sber-ai-app
+    ports:
+      - "3000:3000"
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LOCAL_LLM_URL=${LOCAL_LLM_URL}
+
+  local-llm:
+    image: ghcr.io/ggerganov/llama.cpp:server
+    container_name: nexed-local-llm
+    restart: always
+    profiles:
+      - llm
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/models:ro
+    command: ["-m", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "2048", "--threads", "4", "--threads-batch", "4"]

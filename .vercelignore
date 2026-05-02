@@ -1,0 +1,8 @@
+sber_ai/models/
+sber_ai/.next/
+**/.next/
+**/.turbo/
+**/node_modules/
+**/*.gguf
+**/*.bin
+**/*.safetensors

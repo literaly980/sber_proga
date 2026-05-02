@@ -1,0 +1,22 @@
+# Root repo: sber_ai/.gitignore paths are relative to sber_ai only when that folder is repo root.
+# These patterns apply when the git root is sber_proga/
+
+.vercel/
+
+sber_ai/node_modules/
+sber_ai/.next/
+sber_ai/out/
+sber_ai/coverage/
+sber_ai/.swc/
+sber_ai/.env*
+sber_ai/models/
+sber_ai/llama-bin/
+sber_ai/*.tsbuildinfo
+sber_ai/next-env.d.ts
+sber_ai/npm-debug.log*
+sber_ai/yarn-debug.log*
+sber_ai/yarn-error.log*
+sber_ai/.pnpm-debug.log*
+
+# Large local binary archive (re-download or document in README)
+sber_ai/*.zip
